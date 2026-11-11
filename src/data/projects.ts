@@ -97,40 +97,18 @@ export const projects: Project[] = [
     accent: 'primary',
   },
   {
-    id: 'qr-studio',
-    number: '05',
-    title: 'QR Studio',
-    category: 'Web Utilities · UX/UI',
-    year: '2023',
-    shortDescription:
-      'Generación y personalización avanzada de códigos QR en tiempo real.',
-    problem:
-      'Herramientas tradicionales con publicidad invasiva y opciones limitadas.',
-    solution:
-      'Utilidad web client-side con opciones estéticas personalizadas y descarga en alta resolución.',
-    role: 'Diseño UX/UI + Desarrollo Frontend',
-    tech: ['JavaScript', 'HTML5', 'CSS3', 'Tailwind', 'QRCode.js'],
-    result: 'Herramienta fluida con descarga directa en alta resolución.',
-    demo: 'https://generadorqrstudio.netlify.app/',
-    accent: 'accent',
-  },
-  {
-    id: 'lumina-design',
-    number: '06',
-    title: 'Lumina Design Creative',
-    category: 'Design Agency',
-    year: '2023',
-    shortDescription:
-      'Portafolio creativo de alta gama centrado en la experiencia visual.',
-    problem:
-      'Necesidad de mostrar trabajos de diseño con una interfaz minimalista.',
-    solution:
-      'Web de alto rendimiento con optimización de recursos visuales y navegación fluida.',
-    role: 'Diseño UX/UI + Desarrollo Frontend',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Netlify'],
-    result:
-      'Navegación fluida que resalta la identidad de marca de la agencia.',
-    demo: 'https://luminadesingcreative.netlify.app/',
-    accent: 'warning',
+   id: 'Prana Para Vos',
+  number: '05',
+  title: 'Prana Para Vos',
+  category: 'Plataforma Web',
+  year: '2026',
+  shortDescription: 'Plataforma web moderna y autogestionable desarrollada con código limpio, optimizada para SEO y alto rendimiento.',
+  problem: 'El sitio original utilizaba una plataforma cerrada y rígida que limitaba el SEO, presentaba tiempos de carga lentos y carecía de flexibilidad para integrar un blog dinámico y embudos de conversión.',
+  solution: 'Rediseño y desarrollo completo desde cero con HTML5, CSS3, JavaScript y Firebase. Se implementó una arquitectura ultrarrápida, diseño responsivo a medida y un panel de contenido intuitivo.',
+  role: 'Diseño UX/UI + Desarrollo Frontend',
+  tech: ['HTML5', 'CSS3', 'JavaScript', 'Firebase', 'Vercel'],
+  result: 'Mejora radical en la velocidad de carga, posicionamiento SEO técnico exitoso, URL limpias y total autonomía para la gestión de contenidos de la marca.',
+  demo: 'https://www.pranaparavos.online/',
+  accent: 'warning'
   },
 ];
