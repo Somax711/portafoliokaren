@@ -1,14 +1,15 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { MobileMenu } from './MobileMenu';
 
 const navLinks = [
-  { label: 'Work', href: '#portfolio' },
-  { label: 'AI Lab', href: '#ai-lab' },
-  { label: 'Systems', href: '#systems' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contacto' },
+  { label: 'Proyectos', href: '/#portfolio' },
+  { label: 'Lab de IA', href: '/#ai-lab' },
+  { label: 'Experiencia', href: '/#experiencia' },
+  { label: 'Sobre mí', href: '/#about' },
+  { label: 'Contacto', href: '/#contacto' },
 ];
 
 export function Header() {
@@ -40,24 +41,28 @@ export function Header() {
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           {/* Logo */}
-          <a
-            href="#inicio"
+          <Link
+            href="/#inicio"
+            aria-label="Ir al inicio — Karen Bustamante"
             className="font-display text-lg font-bold tracking-tight text-[var(--text)] transition-colors hover:text-[var(--primary)]"
           >
             KB<span className="text-[var(--primary)]">.</span>
-          </a>
+          </Link>
 
           {/* Nav desktop */}
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav
+            aria-label="Navegación principal"
+            className="hidden items-center gap-8 md:flex"
+          >
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="group relative font-body text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)]"
               >
                 {link.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-[var(--primary)] transition-all duration-300 group-hover:w-full" />
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -88,7 +93,11 @@ export function Header() {
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} links={navLinks} />
+      <MobileMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        links={navLinks}
+      />
     </>
   );
 }

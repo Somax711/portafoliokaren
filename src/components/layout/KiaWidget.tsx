@@ -23,6 +23,7 @@ export function KiaWidget() {
     useState<string[]>(defaultSuggestions);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const replyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Mensaje de bienvenida
   useEffect(() => {
@@ -31,7 +32,7 @@ export function KiaWidget() {
         {
           id: 'welcome',
           role: 'kia',
-          text: "¡Hola! 👋 Soy K'IA, la asistente de Karen.\n\nCombino una capa conversacional cálida con procesamiento técnico. ¿Sobre qué te gustaría saber?",
+          text: "¡Hola! Soy K'IA, la asistente del portafolio de Karen.\n\nPuedo contarte sobre sus proyectos reales, su experiencia como freelancer, su stack técnico o cómo contactarla. ¿Por dónde partimos?",
         },
       ]);
     }
@@ -44,18 +45,25 @@ export function KiaWidget() {
 
   // Focus en input
   useEffect(() => {
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 300);
-    }
+    if (!open) return;
+    const focusTimer = setTimeout(() => inputRef.current?.focus(), 300);
+    return () => clearTimeout(focusTimer);
   }, [open]);
 
-  // Escape cierra
   useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  // Limpieza del temporizador cuando el componente se desmonta
+  useEffect(() => {
+    return () => {
+      if (replyTimeoutRef.current) clearTimeout(replyTimeoutRef.current);
+    };
   }, []);
 
   const sendMessage = (text: string) => {
@@ -71,7 +79,7 @@ export function KiaWidget() {
     setInput('');
     setIsTyping(true);
 
-    setTimeout(() => {
+    replyTimeoutRef.current = setTimeout(() => {
       const response: KiaResponse = findResponse(trimmed);
       const kiaMsg: Message = {
         id: `k-${Date.now()}`,
@@ -89,7 +97,6 @@ export function KiaWidget() {
     sendMessage(input);
   };
 
-  // Renderiza **negritas** y preserva saltos de línea
   const renderText = (text: string) => {
     const parts = text.split(/(\*\*[^*]+\*\*)/g);
     return parts.map((part, i) => {
@@ -106,7 +113,7 @@ export function KiaWidget() {
 
   return (
     <>
-      {/* Botón flotante */}
+      {/* Botón flotante*/}
       <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -115,11 +122,13 @@ export function KiaWidget() {
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed bottom-6 right-6 z-[80] flex h-14 w-14 items-center justify-center rounded-full border border-accent/40 bg-surface/95 backdrop-blur-md transition-all hover:border-accent hover:shadow-[0_0_30px_rgba(32,201,151,0.35)]"
+        className={`fixed bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-full border border-accent/40 bg-surface/95 backdrop-blur-md transition-all hover:border-accent hover:shadow-[0_0_30px_rgba(32,201,151,0.35)] ${
+          open ? 'z-[80]' : 'z-[52]'
+        }`}
       >
-        <span className="absolute inset-0 rounded-full border border-accent/30 animate-ping" />
+        <span className="absolute inset-0 animate-ping rounded-full border border-accent/30" />
         <span className="relative font-display text-xs font-bold text-accent">
-          K&apos;IA
+          K'IA
         </span>
       </motion.button>
 
@@ -141,7 +150,7 @@ export function KiaWidget() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="fixed bottom-24 right-6 z-[79] flex h-[560px] w-[calc(100vw-3rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-line bg-surface/95 backdrop-blur-xl md:w-[420px]"
               role="dialog"
-              aria-label="K'IA"
+              aria-label="Asistente K'IA"
             >
               {/* Header */}
               <div className="flex items-center gap-3 border-b border-line px-5 py-4">
@@ -150,17 +159,17 @@ export function KiaWidget() {
                   <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-accent" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="font-display text-sm font-bold text-fg">
-                    K&apos;IA
-                  </h4>
+                  <p className="font-display text-sm font-bold text-fg">
+                    K'IA
+                  </p>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-accent">
-                    online · ready
+                    En línea · Asistente
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Cerrar"
+                  aria-label="Cerrar chat"
                   className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg"
                 >
                   <svg
@@ -250,10 +259,7 @@ export function KiaWidget() {
               )}
 
               {/* Input */}
-              <form
-                onSubmit={handleSubmit}
-                className="border-t border-line p-3"
-              >
+              <form onSubmit={handleSubmit} className="border-t border-line p-3">
                 <div className="flex items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-2">
                   <input
                     ref={inputRef}
@@ -267,7 +273,7 @@ export function KiaWidget() {
                   <button
                     type="submit"
                     disabled={!input.trim() || isTyping}
-                    aria-label="Enviar"
+                    aria-label="Enviar mensaje"
                     className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-bg transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-30"
                   >
                     <svg

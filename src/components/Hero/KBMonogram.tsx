@@ -12,6 +12,21 @@ interface Point3D {
   isLetter: boolean;
 }
 
+function createGlowSprite(r: number, g: number, b: number): HTMLCanvasElement {
+  const sprite = document.createElement('canvas');
+  sprite.width = 32;
+  sprite.height = 32;
+  const gctx = sprite.getContext('2d');
+  if (gctx) {
+    const gradient = gctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, 1)`);
+    gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+    gctx.fillStyle = gradient;
+    gctx.fillRect(0, 0, 32, 32);
+  }
+  return sprite;
+}
+
 export function KBMonogram() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReduced = usePrefersReducedMotion();
@@ -40,9 +55,10 @@ export function KBMonogram() {
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
-    // ============================================================
-    // 1. Sample "KB" from an offscreen canvas
-    // ============================================================
+    const glowPrimary = createGlowSprite(91, 124, 250);
+    const glowAccent = createGlowSprite(32, 201, 151);
+
+    //  Sample "KB"  canvas offscreen
     const offscreen = document.createElement('canvas');
     const offW = 400;
     const offH = 200;
@@ -51,6 +67,7 @@ export function KBMonogram() {
     const offCtx = offscreen.getContext('2d');
 
     const letterPoints: Point3D[] = [];
+    const step = window.innerWidth < 768 ? 5 : 4;
 
     if (offCtx) {
       offCtx.fillStyle = '#FFFFFF';
@@ -61,7 +78,6 @@ export function KBMonogram() {
       offCtx.fillText('KB', offW / 2, offH / 2 + 6);
 
       const imageData = offCtx.getImageData(0, 0, offW, offH);
-      const step = 3;
       const scaleX = 2.4 / offW;
       const scaleY = 2.4 / offH;
 
@@ -71,15 +87,10 @@ export function KBMonogram() {
           const alpha = imageData.data[i + 3];
 
           if (alpha > 100) {
-            const px = (x - offW / 2) * scaleX;
-            const py = (y - offH / 2) * scaleY;
-            // Slight z depth variation
-            const pz = (Math.random() - 0.5) * 0.18;
-
             letterPoints.push({
-              x: px,
-              y: py,
-              z: pz,
+              x: (x - offW / 2) * scaleX,
+              y: (y - offH / 2) * scaleY,
+              z: (Math.random() - 0.5) * 0.18,
               baseAlpha: 0.5 + Math.random() * 0.5,
               pulsePhase: Math.random() * Math.PI * 2,
               isLetter: true,
@@ -89,11 +100,8 @@ export function KBMonogram() {
       }
     }
 
-    // ============================================================
-    // 2. Orbital rings (2 rings, different tilts)
-    // ============================================================
+    // Orbital rings
     const orbitalPoints: Point3D[] = [];
-
     const addRing = (
       count: number,
       radius: number,
@@ -102,19 +110,14 @@ export function KBMonogram() {
     ) => {
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2;
-
-        // Position on ring (before tilt)
         const rx = Math.cos(a) * radius;
-        const ry = 0;
         const rz = Math.sin(a) * radius;
 
-        // Apply tilt around X
         const cosX = Math.cos(tiltX);
         const sinX = Math.sin(tiltX);
-        const ry1 = ry * cosX - rz * sinX;
-        const rz1 = ry * sinX + rz * cosX;
+        const ry1 = -rz * sinX;
+        const rz1 = rz * cosX;
 
-        // Apply tilt around Y
         const cosY = Math.cos(tiltY);
         const sinY = Math.sin(tiltY);
         const rx2 = rx * cosY - rz1 * sinY;
@@ -134,11 +137,8 @@ export function KBMonogram() {
     addRing(48, 1.6, 0, 0);
     addRing(48, 1.85, Math.PI / 3, Math.PI / 5);
 
-    // ============================================================
-    // 3. Ambient floating particles
-    // ============================================================
+    //  Ambient floating particles
     const ambientPoints: Point3D[] = [];
-
     for (let i = 0; i < 40; i++) {
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(Math.random() * 2 - 1);
@@ -156,18 +156,20 @@ export function KBMonogram() {
 
     const allPoints = [...letterPoints, ...orbitalPoints, ...ambientPoints];
 
-    // ============================================================
-    // 4. Rotation state
-    // ============================================================
+    //  Rotation state
     let rotX = -0.1;
     let rotY = 0;
     let targetRotX = -0.1;
     let targetRotY = 0;
-    let autoSpeed = 0.0035;
+    const autoSpeed = 0.0035;
 
     const mouse = { x: 0, y: 0, active: false };
+    let isVisible = true;
+    let animationId: number | null = null;
+    let time = 0;
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!isVisible) return;
       const rect = canvas.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
@@ -183,24 +185,6 @@ export function KBMonogram() {
       mouse.active = false;
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mouseleave', handleMouseLeave);
-
-    // ============================================================
-    // 5. Visibility pause
-    // ============================================================
-    let isVisible = true;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0 }
-    );
-    observer.observe(canvas);
-
-    // ============================================================
-    // 6. Projection + draw loop
-    // ============================================================
     const project = (p: Point3D) => {
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
@@ -221,105 +205,119 @@ export function KBMonogram() {
         y: y1 * baseRadius * scale + height / 2,
         z: z2,
         scale,
-        depth: (z2 + 1.5) / 3, // 0..1
+        depth: (z2 + 1.5) / 3,
       };
     };
 
-    let time = 0;
-    let animationId = 0;
-
     const draw = () => {
-      if (!isVisible) {
-        animationId = requestAnimationFrame(draw);
-        return;
-      }
+      animationId = null;
+      if (!isVisible || document.hidden) return;
 
-      time += 0.016;
-      ctx.clearRect(0, 0, width, height);
+      if (width > 0 && height > 0) {
+        time += 0.016;
+        ctx.clearRect(0, 0, width, height);
 
-      // Rotation update
-      targetRotY += autoSpeed;
-      if (mouse.active) {
-        targetRotX = -0.1 + mouse.y * 0.4;
-        targetRotY += mouse.x * 0.015;
-      } else {
-        targetRotX = -0.1;
-      }
-
-      rotX += (targetRotX - rotX) * 0.06;
-      rotY += (targetRotY - rotY) * 0.06;
-
-      // Project + sort by depth
-      const projected = allPoints
-        .map((p) => ({ ...project(p), original: p }))
-        .sort((a, b) => a.z - b.z);
-
-      // ============================================================
-      // Draw points
-      // ============================================================
-      for (const p of projected) {
-        const depth = Math.max(0, Math.min(1, p.depth));
-
-        // Pulse effect for letters
-        let pulseBoost = 0;
-        if (p.original.isLetter) {
-          const pulse =
-            Math.sin(time * 2 + p.original.pulsePhase) * 0.5 + 0.5;
-          pulseBoost = pulse * 0.6;
+        targetRotY += autoSpeed;
+        if (mouse.active) {
+          targetRotX = -0.1 + mouse.y * 0.4;
+          targetRotY += mouse.x * 0.015;
+        } else {
+          targetRotX = -0.1;
         }
 
-        // Color: interpolate from primary (blue) to accent (green)
-        // based on x position within the shape
-        const colorMix = depth;
-        const r = Math.round(91 + (32 - 91) * colorMix);
-        const g = Math.round(124 + (201 - 124) * colorMix);
-        const b = Math.round(250 + (151 - 250) * colorMix);
+        rotX += (targetRotX - rotX) * 0.06;
+        rotY += (targetRotY - rotY) * 0.06;
 
-        const alpha = (p.original.baseAlpha + pulseBoost) * (0.3 + depth * 0.7);
+        const projected = allPoints
+          .map((p) => ({ ...project(p), original: p }))
+          .sort((a, b) => a.z - b.z);
 
-        const size = p.original.isLetter
-          ? 0.9 + depth * 1.3 + pulseBoost * 1.2
-          : 0.7 + depth * 1.0;
+        for (const p of projected) {
+          const depth = Math.max(0, Math.min(1, p.depth));
 
-        // Glow for closer/pulsing points
-        if (depth > 0.65 || pulseBoost > 0.3) {
+          let pulseBoost = 0;
+          if (p.original.isLetter) {
+            const pulse = Math.sin(time * 2 + p.original.pulsePhase) * 0.5 + 0.5;
+            pulseBoost = pulse * 0.6;
+          }
+
+          const r = Math.round(91 + (32 - 91) * depth);
+          const g = Math.round(124 + (201 - 124) * depth);
+          const b = Math.round(250 + (151 - 250) * depth);
+
+          const alpha = Math.max(
+            0,
+            Math.min(1, (p.original.baseAlpha + pulseBoost) * (0.3 + depth * 0.7))
+          );
+
+          const size = p.original.isLetter
+            ? 0.9 + depth * 1.3 + pulseBoost * 1.2
+            : 0.7 + depth * 1.0;
+
+          if (depth > 0.65 || pulseBoost > 0.3) {
+            const glowRadius = size * 4;
+            ctx.globalAlpha = alpha * 0.25;
+            ctx.drawImage(
+              depth > 0.5 ? glowAccent : glowPrimary,
+              p.x - glowRadius,
+              p.y - glowRadius,
+              glowRadius * 2,
+              glowRadius * 2
+            );
+            ctx.globalAlpha = 1;
+          }
+
           ctx.beginPath();
-          ctx.arc(p.x, p.y, size * 4, 0, Math.PI * 2);
-          const gradient = ctx.createRadialGradient(
-            p.x,
-            p.y,
-            0,
-            p.x,
-            p.y,
-            size * 4
-          );
-          gradient.addColorStop(
-            0,
-            `rgba(${r}, ${g}, ${b}, ${alpha * 0.25})`
-          );
-          gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
-          ctx.fillStyle = gradient;
+          ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
           ctx.fill();
         }
-
-        // Main dot
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
-        ctx.fill();
       }
 
       animationId = requestAnimationFrame(draw);
     };
 
-    draw();
+    const startLoop = () => {
+      if (animationId === null && isVisible && !document.hidden) {
+        animationId = requestAnimationFrame(draw);
+      }
+    };
+
+    const stopLoop = () => {
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else startLoop();
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0 }
+    );
+    observer.observe(canvas);
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mouseleave', handleMouseLeave);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(animationId);
+      stopLoop();
       resizeObserver.disconnect();
       observer.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [prefersReduced]);
 
@@ -338,11 +336,5 @@ export function KBMonogram() {
     );
   }
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className="h-full w-full"
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className="h-full w-full" />;
 }

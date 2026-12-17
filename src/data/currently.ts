@@ -9,26 +9,26 @@ export interface CurrentlyItem {
 export const currentlyItems: CurrentlyItem[] = [
   {
     id: 'building',
-    label: 'Building',
-    title: 'RAG-based assistant',
+    label: 'Construyendo',
+    title: 'Asistentes RAG y soluciones en OCI',
     description:
-      'Asistente conversacional con arquitectura RAG sobre OCI Generative AI. Pipeline con LangChain, embeddings y vector DB para respuestas trazables.',
+      'Evolución de mi asistente RAG desplegado y flujos con OCI Generative AI, embeddings y Oracle Database 23ai Vector Search para respuestas trazables.',
     accent: 'primary',
   },
   {
     id: 'learning',
-    label: 'Learning',
-    title: 'Advanced LLM systems',
+    label: 'Formándome en',
+    title: 'Ingeniería Civil Informática & LLMs',
     description:
-      'Profundizando en fine-tuning, agentes autónomos y evaluación de sistemas RAG en producción. Experimentación continua con OCI Gen AI.',
+      'Cursando Ingeniería Civil Informática (UGM) y profundizando en evaluación de sistemas RAG, agentes autónomos y despliegue productivo.',
     accent: 'accent',
   },
   {
     id: 'available',
-    label: 'Available for',
-    title: 'Full Stack & AI projects',
+    label: 'Disponible para',
+    title: 'Empleo TI y proyectos Full Stack / IA',
     description:
-      'Colaboraciones freelance, integración de IA en productos existentes, y proyectos que combinen software, datos y automatización.',
+      'Oportunidades en Puerto Montt (Región de Los Lagos) y remoto para Chile y LATAM: desarrollo web, integración de IA y automatización.',
     accent: 'warning',
   },
 ];

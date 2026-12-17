@@ -1,7 +1,8 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Karen Bustamante — Full Stack Developer & AI Engineer';
+export const alt =
+  'Karen Bustamante — Analista Programador, Full Stack e IA Generativa en Puerto Montt, Chile';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -80,7 +81,7 @@ export default async function Image() {
               textTransform: 'uppercase',
             }}
           >
-            Portfolio · 2026
+            Puerto Montt, Chile · Portafolio 2026
           </div>
         </div>
 
@@ -97,12 +98,12 @@ export default async function Image() {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              gap: 8,
+              gap: 10,
             }}
           >
             <div
               style={{
-                fontSize: 84,
+                fontSize: 82,
                 fontWeight: 700,
                 color: '#F4F7FB',
                 lineHeight: 1,
@@ -113,7 +114,7 @@ export default async function Image() {
             </div>
             <div
               style={{
-                fontSize: 36,
+                fontSize: 32,
                 fontWeight: 600,
                 background:
                   'linear-gradient(135deg, #5B7CFA 0%, #20C997 100%)',
@@ -122,7 +123,7 @@ export default async function Image() {
                 lineHeight: 1.2,
               }}
             >
-              Full Stack Developer & AI Engineer
+              Analista Programador · Full Stack · IA Generativa
             </div>
           </div>
 
@@ -130,12 +131,12 @@ export default async function Image() {
             style={{
               fontSize: 24,
               color: '#9AA4B2',
-              maxWidth: 800,
+              maxWidth: 840,
               lineHeight: 1.4,
             }}
           >
-            Construyo sistemas digitales completos que integran software, IA
-            generativa y automatización.
+            Aplicaciones web, sistemas empresariales, arquitecturas RAG en
+            Oracle Cloud (OCI) y automatización.
           </div>
         </div>
 
@@ -148,12 +149,12 @@ export default async function Image() {
           }}
         >
           {[
-            'React',
             'Python',
+            'React',
             'OCI Gen AI',
-            'LangChain',
             'RAG',
-            'Automation',
+            'Oracle 23ai',
+            'n8n',
           ].map((t) => (
             <div
               key={t}

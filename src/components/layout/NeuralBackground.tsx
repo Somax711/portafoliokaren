@@ -41,6 +41,7 @@ export function NeuralBackground() {
     // Ajusta densidad según el ancho de pantalla
     const density = width < 768 ? 28 : width < 1280 ? 48 : 64;
     const maxDistance = width < 768 ? 110 : 150;
+    const maxDistanceSq = maxDistance * maxDistance;
 
     interface Node {
       x: number;
@@ -71,13 +72,12 @@ export function NeuralBackground() {
       mouse.y = -9999;
     };
 
-    const handleVisibility = () => {
-      isPaused = document.hidden;
-      if (!isPaused) loop();
-    };
-
     const handleResize = () => {
       setSize();
+      for (const node of nodes) {
+        node.x = Math.min(node.x, width);
+        node.y = Math.min(node.y, height);
+      }
     };
 
     function loop() {
@@ -87,15 +87,12 @@ export function NeuralBackground() {
 
       // Actualizar nodos
       for (const node of nodes) {
-        // Movimiento base
         node.x += node.vx;
         node.y += node.vy;
 
-        // Rebote en bordes
         if (node.x < 0 || node.x > width) node.vx *= -1;
         if (node.y < 0 || node.y > height) node.vy *= -1;
 
-        // Influencia suave del mouse
         const dx = mouse.x - node.x;
         const dy = mouse.y - node.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -109,17 +106,17 @@ export function NeuralBackground() {
         }
       }
 
-      // Dibujar conexiones
+      // Dibujar conexiones (usando distancia al cuadrado para ahorrar Math.sqrt)
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i];
           const b = nodes[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < maxDistance) {
-            const opacity = (1 - dist / maxDistance) * 0.14;
+          if (distSq < maxDistanceSq) {
+            const opacity = (1 - Math.sqrt(distSq) / maxDistance) * 0.14;
             const pulse = Math.max(a.pulse, b.pulse);
 
             ctx.beginPath();
@@ -136,7 +133,6 @@ export function NeuralBackground() {
       for (const node of nodes) {
         const radius = node.r + node.pulse * 1.5;
 
-        // Halo suave
         if (node.pulse > 0.1) {
           ctx.beginPath();
           ctx.arc(node.x, node.y, radius * 4, 0, Math.PI * 2);
@@ -154,7 +150,6 @@ export function NeuralBackground() {
           ctx.fill();
         }
 
-        // Punto central
         ctx.beginPath();
         ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
         ctx.fillStyle =
@@ -166,6 +161,12 @@ export function NeuralBackground() {
 
       animationId = requestAnimationFrame(loop);
     }
+
+    const handleVisibility = () => {
+      isPaused = document.hidden;
+      cancelAnimationFrame(animationId);
+      if (!isPaused) loop();
+    };
 
     loop();
 

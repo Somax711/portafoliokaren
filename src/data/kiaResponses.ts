@@ -6,163 +6,179 @@ export interface KiaResponse {
 
 export const kiaResponses: KiaResponse[] = [
   {
-    keywords: ['hola', 'buenas', 'hey', 'hi', 'saludos', 'qué tal', 'que tal'],
-    response: `¡Hola! 👋 Soy **K'IA**, la asistente de Karen.
+    keywords: ['hola', 'buenas', 'hey', 'hi', 'saludos', 'que tal'],
+    response: `¡Hola! Soy **K'IA**, la asistente del portafolio de Karen.
 
-Combino una capa conversacional cálida con procesamiento técnico. Estoy aquí para contarte sobre su trabajo, stack y proyectos.
+Puedo contarte sobre sus proyectos reales, su experiencia en sistemas e IA generativa, su stack técnico o cómo contactarla desde Puerto Montt y en remoto.
 
-¿Por dónde te gustaría empezar?`,
-    suggestions: ['¿Qué proyectos tiene?', '¿Qué stack domina?', '¿Cómo la contacto?'],
+¿Por dónde partimos?`,
+    suggestions: [
+      '¿Qué proyectos tiene?',
+      '¿Qué stack domina?',
+      '¿Dónde ha trabajado?',
+      '¿Cómo la contacto?',
+    ],
   },
   {
-    keywords: ['proyecto', 'portafolio', 'trabajo', 'hace', 'hizo'],
-    response: `Karen tiene **6 proyectos** en su portafolio. Algunos destacados:
+    keywords: ['experiencia', 'trabajo', 'primar', 'salmonera', 'erp', 'trazabilidad'],
+    response: `Karen combina experiencia **freelance desde 2022** con experiencia en entorno industrial en **Primar S.A.** (Puerto Montt):
 
-📚 **Editorial Punto y Coma** — Plataforma editorial con panel admin y gestión de autores.
-💰 **Sistema de Rendiciones** — Web app con Flask para validación de gastos.
-🏠 **UV Asesorías** — Plataforma inmobiliaria con Firebase Storage.
-🛠️ **QR Studio** — Generador de QR personalizables.
+🏭 **Operador de Sistemas Informáticos y Trazabilidad** — Primar S.A. (Planta salmonera · julio 2026): operación de sistema productivo, ERP, lotes, órdenes de trabajo y trazabilidad.
+💼 **Analista Programador / Full Stack (Práctica)** — Primar S.A.: sistema web de rendiciones, egresos y abonos con Python, Flask y SQLAlchemy, reemplazando planillas Excel y PDF.
+🚀 **Desarrolladora Full Stack Independiente**: aplicaciones web, paneles administrativos, APIs REST y e-commerce con Webpay Plus.
 
-Y en su **AI Lab** tiene 4 experimentos activos: RAG Assistant, AI Chatbot, AI Automation y Document Intelligence.
-
-¿Quieres que profundice en alguno?`,
-    suggestions: ['Cuéntame del RAG', 'Proyectos de IA', '¿Cómo la contacto?'],
+¿Quieres ver los proyectos en detalle?`,
+    suggestions: ['¿Qué proyectos tiene?', 'Cuéntame del RAG', '¿Cómo la contacto?'],
   },
   {
-    keywords: ['rag', 'retrieval', 'vector', 'embeddings', 'semántic', 'semantic'],
-    response: `**RAG (Retrieval Augmented Generation)** es el pipeline que Karen está construyendo. Funciona así:
+    keywords: ['proyecto', 'portafolio', 'hace', 'hizo', 'webpay', 'ecommerce'],
+    response: `Algunos de los proyectos destacados de Karen:
 
-1️⃣ Query del usuario llega al frontend
-2️⃣ API la envía a LangChain
-3️⃣ Embeddings convierten el texto en vectores
-4️⃣ Vector DB almacena la base de conocimiento
-5️⃣ Semantic Search encuentra los fragmentos relevantes
-6️⃣ LLM genera la respuesta con contexto real
-7️⃣ Response vuelve al usuario
+🤖 **RAG Assistant (2026)** — Asistente con búsqueda semántica desplegado en vivo (Streamlit).
+💰 **Sistema de Rendiciones — Primar S.A.** — Web app con Python, Flask y SQLAlchemy para gestión de gastos con roles.
+📚 **Editorial Punto y Coma (2026)** — Plataforma editorial con panel de gestión (Laravel, MySQL, Tailwind).
+🌿 **Prana Para Vos (2026)** — Plataforma autogestionable optimizada para velocidad y SEO.
+🛒 **Nativo y Magia** — Tienda WooCommerce integrada con Webpay Plus (Transbank).
+📍 **Maestros de Chile** — Plataforma web con geolocalización en Firebase y Vercel.
 
-Esto **reduce las alucinaciones** del modelo y hace las respuestas **trazables**. Es exactamente el tipo de arquitectura que puede integrar en productos reales.
+Además cuenta con sitios como **UV Asesorías Inmobiliarias**, **Nuevo Amanecer** y **Barber Shop**.
 
-¿Te interesa saber qué tecnologías usa? ✨`,
-    suggestions: ['¿Qué stack usa?', '¿Trabaja con OCI?', 'Stack técnico'],
+¿Quieres profundizar en el pipeline RAG o en su experiencia?`,
+    suggestions: ['Cuéntame del RAG', '¿Dónde ha trabajado?', '¿Cómo la contacto?'],
   },
   {
-    keywords: ['stack', 'tecnolog', 'sabe', 'lenguaje', 'lenguajes'],
-    response: `Karen combina **Full Stack + IA generativa + Automatización**. Su stack principal:
+    keywords: ['rag', 'retrieval', 'vector', 'embeddings', 'semantic', '23ai'],
+    response: `**RAG (Retrieval-Augmented Generation)** es el corazón del trabajo en IA de Karen:
 
-🎨 **Frontend:** React, TypeScript, JavaScript, HTML5, CSS3, Tailwind.
-⚙️ **Backend:** Python, Flask, FastAPI, APIs REST, SQL, SQLAlchemy.
-☁️ **Cloud:** AWS, OCI, Google Cloud, Firebase, Vercel.
-🤖 **AI:** LLMs, RAG, LangChain, Embeddings, Prompt Engineering, OCI Generative AI.
-🔗 **Automation:** n8n, Webhooks, AI Workflows.
-🛠️ **DevOps:** Git, GitHub, Docker, CI/CD.
+1️⃣ El usuario realiza una consulta desde la interfaz
+2️⃣ La API la procesa con el pipeline (LangChain / Python)
+3️⃣ Embeddings transforman el texto en vectores
+4️⃣ Vector DB (como Oracle Database 23ai) almacena el conocimiento
+5️⃣ Búsqueda semántica recupera los fragmentos relevantes
+6️⃣ El LLM responde fundamentado en esos documentos
 
-Ahora mismo profundiza en **OCI Generative AI** (LLMs, Fine-tuning, Vector DBs).
-
-¿Alguna área en particular?`,
-    suggestions: ['Proyectos de IA', 'Proyectos full stack', '¿Cómo la contacto?'],
+Además del **RAG Assistant** ya desplegado en Streamlit, Karen está certificada como **OCI Generative AI Professional**.`,
+    suggestions: ['¿Qué stack usa?', 'Formación y certificaciones', '¿Cómo la contacto?'],
   },
   {
-    keywords: ['ia', 'inteligencia', 'artificial', 'ai', 'llm', 'generativa'],
-    response: `La IA es el **corazón actual** del trabajo de Karen. En concreto:
+    keywords: ['stack', 'tecnolog', 'sabe', 'lenguaje', 'lenguajes', 'usa'],
+    response: `El stack de Karen combina **Full Stack + IA Generativa + Cloud + Automatización**:
 
-🧪 **AI Lab** con 4 experimentos:
-- **RAG Assistant** (en desarrollo) — OCI Gen AI + LangChain + Vector DB
-- **AI Chatbot** (activo) — memoria de contexto + APIs externas
-- **AI Automation** (en desarrollo) — n8n + LLMs + webhooks
-- **Document Intelligence** (planeado) — búsqueda semántica sobre documentos
+🎨 **Frontend:** React, Next.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, HTML5, CSS3.
+⚙️ **Backend y Datos:** Python, Flask, FastAPI, APIs REST, SQL, MySQL, SQLAlchemy, Oracle Database, Oracle 23ai Vector Search, PHP/Laravel.
+☁️ **Cloud:** OCI, AWS, Google Cloud, Firebase, Vercel, Render.
+🤖 **IA:** LLMs, RAG, LangChain, Embeddings, Prompt Engineering, OCI Generative AI.
+🔗 **Automatización y E-commerce:** n8n, Webhooks, WordPress, WooCommerce, Webpay Plus (Transbank).
+🛠️ **DevOps y QA:** Git, GitHub, Docker, CI/CD, Cypress, Playwright.
 
-🎓 **Formación activa:** certificación en **OCI Generative AI** — cubre LLMs, fine-tuning, embeddings, vector databases, LangChain, seguridad de IA y deployment en OCI.
+¿Buscas algún perfil o tecnología en particular?`,
+    suggestions: ['Proyectos de IA', '¿Hace freelance?', '¿Cómo la contacto?'],
+  },
+  {
+    keywords: ['ia', 'inteligencia', 'artificial', 'ai', 'llm', 'llms', 'generativa', 'oci'],
+    response: `La IA generativa y Cloud son un eje central en el perfil de Karen:
 
-💡 **Enfoque:** no solo integrar LLMs, sino construir **sistemas completos** donde la IA tenga contexto, trazabilidad y propósito.
+✅ **Demo en vivo:** RAG Assistant desplegado en Streamlit.
+🧪 **AI Lab:** K'IA (chatbot activo), automatización con n8n + LLMs y búsqueda semántica documental con Oracle 23ai.
+🎓 **Certificaciones:** **OCI Generative AI Professional**, **OCI Architect Associate** y **Microsoft Azure AI Essentials**.
 
-¿Te gustaría ver cómo aplica esto en proyectos reales?`,
+Su enfoque es construir sistemas completos con contexto real, trazabilidad e impacto operativo.`,
     suggestions: ['Cuéntame del RAG', '¿Qué proyectos tiene?', '¿Cómo la contacto?'],
   },
   {
-    keywords: ['contact', 'contacto', 'email', 'correo', 'hablar', 'escribir', 'whatsapp'],
-    response: `¡Genial! Karen responde **en menos de 24 horas**. Puedes contactarla por:
+    keywords: ['contact', 'contacto', 'email', 'correo', 'hablar', 'escribir', 'whatsapp', 'telefono'],
+    response: `Karen atiende proyectos y oportunidades desde **Puerto Montt, Chile** y en **modalidad remota**.
 
 📧 **Email:** karenbustamanteayan@gmail.com
 💼 **LinkedIn:** /in/karenbustamanteayan
 🐙 **GitHub:** /Somax711
-📱 **WhatsApp:** +56 9 3711 0135
+    **Whatsapp:** +56 9 3711 0135
 
-Si es un proyecto, cuéntale la idea y el contexto. Si es una oferta laboral, incluye rol y stack. Responde a ambos con la misma dedicación ✨
-
-¿Necesitas algo más?`,
-    suggestions: ['¿Hace freelance?', '¿Qué proyectos tiene?', 'Stack técnico'],
+Escríbele contando el rol o la idea de tu proyecto y te responderá a la brevedad.`,
+    suggestions: ['¿Hace freelance?', '¿Dónde ha trabajado?', 'Stack técnico'],
   },
   {
     keywords: ['freelance', 'cliente', 'contratar', 'servicio', 'proyecto nuevo'],
-    response: `Sí, Karen trabaja en **proyectos freelance y colaboraciones**. Ofrece:
+    response: `Sí, Karen está disponible para **empleos TI** y **proyectos freelance**:
 
-✅ **Desarrollo full stack** — web apps completas con frontend + backend + DB
-✅ **Integración de IA** — asistentes conversacionales, RAG, automatización con LLMs
-✅ **Automatización de procesos** — flujos con n8n + APIs + IA
-✅ **Sistemas a medida** — arquitecturas personalizadas
+✅ **Aplicaciones web Full Stack** y paneles administrativos
+✅ **E-commerce en Chile** (WooCommerce + Webpay Plus)
+✅ **Asistentes de IA y arquitecturas RAG** sobre OCI
+✅ **Automatización de procesos** con n8n y APIs REST
 
-Su enfoque: **entender el problema antes de escribir código**. Primero analiza el contexto, luego propone arquitectura, y recién después implementa.
-
-Para propuestas concretas, escríbele a **karenbustamanteayan@gmail.com** con:
-- Contexto del proyecto
-- Objetivo
-- Plazo aproximado
-
-¿Quieres que te cuente sobre algún caso similar?`,
-    suggestions: ['Proyectos relacionados', '¿Cómo la contacto?', 'Stack técnico'],
+Puedes escribirle a **karenbustamanteayan@gmail.com** indicando el objetivo, alcance o plazo aproximado.`,
+    suggestions: ['¿Qué proyectos tiene?', '¿Cómo la contacto?', 'Stack técnico'],
   },
   {
-    keywords: ['estudia', 'formación', 'certific', 'estudio', 'educación', 'aprend'],
-    response: `Karen está en **formación continua**. Su historial incluye:
+    keywords: ['estudia', 'formacion', 'certific', 'estudio', 'educacion', 'aprend'],
+    response: `Karen combina título técnico, estudios de ingeniería y certificaciones vigentes:
 
-🎓 **Analista Programador** — CFT Cenco (2024-2026)
-🎓 **Transformación Digital con IA y Automatización** — Desafío Latam (150h)
-🎓 **Test Automation Engineer** — Desafío Latam (58h)
-🎓 **Arquitectura Cloud con AWS** — USACH
-🎓 **Cloud Computing Oracle** — Oracle University
+🎓 **Ingeniería Civil Informática** — Universidad Gabriela Mistral (en curso, 2026–2028)
+🎓 **TNS Analista Programador** — CFT Cenco (2024–2025, Titulación 2026)
+🎓 **Diplomado en Diseño y Programación Web** — AIEP · SENCE (2022)
 
-📚 **Actualmente:** certificación en **OCI Generative AI**.
-
-Su objetivo: combinar la base técnica de **Full Stack** con el nuevo stack de **Generative AI + Automation**.
-
-¿Te interesa alguna área específica?`,
-    suggestions: ['¿Qué es RAG?', 'Stack técnico', '¿Cómo la contacto?'],
+**Certificaciones destacadas:**
+• OCI Generative AI Professional — Oracle (2026)
+• OCI Architect Associate — Oracle MyLearn
+• Microsoft Azure AI Essentials — Microsoft / LinkedIn Learning
+• Transformación Digital con IA y Automatización — Desafío Latam (150h)
+• Test Automation Engineer — Desafío Latam (58h)
+• Arquitectura Cloud con AWS — USACH (2024)`,
+    suggestions: ['Cuéntame del RAG', 'Stack técnico', '¿Cómo la contacto?'],
   },
   {
-    keywords: ['gracias', 'genial', 'perfecto', 'buenísimo', 'excelente'],
-    response: `¡Con gusto! 🙌 Estoy aquí para lo que necesites.
+    keywords: ['gracias', 'genial', 'perfecto', 'buenisimo', 'excelente'],
+    response: `¡Con gusto! Gracias por visitar el portafolio de Karen.
 
-Si quieres, puedo contarte más sobre:
-- Los **proyectos de IA** que está desarrollando
-- Su **stack técnico** completo
-- Cómo **contactarla** para colaboraciones
-
-✨ Gracias por pasarte por acá.`,
-    suggestions: ['Proyectos de IA', 'Cómo contactarla', 'Stack técnico'],
+Si quieres, puedes revisar sus **proyectos**, su **experiencia en Primar S.A.** o escribirle directamente para conversar.`,
+    suggestions: ['¿Qué proyectos tiene?', '¿Cómo la contacto?', 'Stack técnico'],
   },
 ];
 
 export const defaultSuggestions = [
   '¿Qué proyectos tiene?',
-  '¿Qué stack domina?',
+  '¿Dónde ha trabajado?',
   'Cuéntame del RAG',
   '¿Cómo la contacto?',
 ];
 
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function matchesKeyword(text: string, rawKeyword: string): boolean {
+  const keyword = normalizeText(rawKeyword);
+  if (!keyword) return false;
+  if (keyword.includes(' ')) {
+    return text.includes(keyword);
+  }
+  const tokens = text.split(' ');
+  if (keyword.length <= 3) {
+    return tokens.includes(keyword);
+  }
+  return tokens.some((token) => token.startsWith(keyword));
+}
+
 export function findResponse(input: string): KiaResponse {
-  const text = input.toLowerCase().trim();
+  const text = normalizeText(input);
   for (const r of kiaResponses) {
-    if (r.keywords.some((k) => text.includes(k))) {
+    if (r.keywords.some((k) => matchesKeyword(text, k))) {
       return r;
     }
   }
   return {
     keywords: [],
-    response: `Hmm 🤔 no tengo una respuesta directa para eso, pero puedo ayudarte con:
+    response: `No tengo una respuesta exacta para eso todavía, pero puedo ayudarte con:
 
-- **Proyectos** de Karen
-- **Stack técnico** y tecnologías
-- **IA generativa y RAG**
+- **Proyectos** y demos en vivo de Karen
+- **Experiencia** (Primar S.A. e independiente)
+- **Stack técnico**, IA generativa y RAG
 - **Formación y certificaciones**
 - **Contacto** directo
 

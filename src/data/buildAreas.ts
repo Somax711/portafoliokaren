@@ -10,29 +10,29 @@ export interface BuildArea {
 export const buildAreas: BuildArea[] = [
   {
     id: '01',
-    title: 'Web Applications',
-    subtitle: 'Frontend · Backend · Databases',
+    title: 'Aplicaciones Web Full Stack',
+    subtitle: 'Frontend · Backend · Bases de datos · E-commerce',
     description:
-      'Aplicaciones web completas, desde la interfaz hasta la base de datos. Arquitecturas limpias, escalables y centradas en la experiencia del usuario.',
-    tech: ['React', 'TypeScript', 'Python', 'Flask', 'SQL', 'Firebase'],
+      'Aplicaciones web completas, paneles administrativos y tiendas en línea (incluyendo Webpay Plus de Transbank), desde la interfaz hasta la base de datos y el despliegue en la nube.',
+    tech: ['React', 'Next.js', 'Python', 'Flask', 'SQL / MySQL', 'Firebase'],
     accent: 'primary',
   },
   {
     id: '02',
-    title: 'AI Assistants',
-    subtitle: 'LLMs · RAG · LangChain · OCI',
+    title: 'IA Generativa y Asistentes RAG',
+    subtitle: 'LLMs · RAG · Oracle 23ai · OCI',
     description:
-      'Asistentes conversacionales que entienden contexto, consultan bases de conocimiento y responden con precisión usando RAG y modelos de lenguaje.',
-    tech: ['LLMs', 'RAG', 'LangChain', 'Embeddings', 'OCI Gen AI'],
+      'Asistentes conversacionales y búsqueda semántica sobre bases de conocimiento propias para entregar respuestas trazables y basadas en datos reales.',
+    tech: ['LLMs', 'RAG', 'Oracle 23ai', 'LangChain', 'OCI Gen AI'],
     accent: 'accent',
   },
   {
     id: '03',
-    title: 'Automation Systems',
-    subtitle: 'n8n · APIs · AI Workflows',
+    title: 'Automatización e Integración',
+    subtitle: 'n8n · APIs REST · Flujos operativos',
     description:
-      'Sistemas que conectan servicios, automatizan procesos repetitivos e integran IA en flujos operativos para reducir errores y ganar tiempo.',
-    tech: ['n8n', 'APIs', 'AI Workflows', 'Webhooks', 'Integrations'],
+      'Sistemas que conectan servicios y automatizan procesos repetitivos para reemplazar planillas manuales en Excel o PDF, reducir errores y mejorar la trazabilidad.',
+    tech: ['n8n', 'APIs REST', 'Webhooks', 'AI Workflows', 'ERP'],
     accent: 'warning',
   },
 ];

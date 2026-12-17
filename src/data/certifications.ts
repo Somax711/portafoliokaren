@@ -12,7 +12,7 @@ export interface Certification {
 export const certifications: Certification[] = [
   {
     id: 'oci-gen-ai',
-    title: 'OCI Generative AI',
+    title: 'OCI Generative AI Professional',
     issuer: 'Oracle University',
     year: '2026',
     status: 'certified',
@@ -26,6 +26,27 @@ export const certifications: Certification[] = [
       'LangChain',
       'Model Deployment on OCI',
     ],
+    // credentialUrl: 'https://...', // TODO: pega tu URL de verificación Oracle
+    accent: 'primary',
+  },
+  {
+    id: 'oci-architect-associate',
+    title: 'OCI Architect Associate',
+    issuer: 'Oracle MyLearn',
+    year: '2025', // TODO: confirma el año exacto de emisión
+    status: 'certified',
+    topics: ['OCI', 'Cloud Architecture', 'Networking', 'Compute & Storage'],
+    // credentialUrl: 'https://...', // TODO: pega tu URL de verificación
+    accent: 'accent',
+  },
+  {
+    id: 'azure-ai-essentials',
+    title: 'Microsoft Azure AI Essentials Professional Certificate',
+    issuer: 'Microsoft / LinkedIn Learning',
+    year: '2025', // TODO: confirma el año exacto de emisión
+    status: 'certified',
+    topics: ['Azure AI', 'Generative AI', 'LLMs', 'AI Workloads'],
+    // credentialUrl: 'https://...', // TODO: pega tu URL de verificación
     accent: 'primary',
   },
   {
@@ -59,14 +80,5 @@ export const certifications: Certification[] = [
     status: 'certified',
     topics: ['EC2', 'S3', 'CloudFront', 'Scalable Architecture'],
     accent: 'primary',
-  },
-  {
-    id: 'oci-cloud',
-    title: 'Cloud Computing Oracle',
-    issuer: 'Oracle University · GCP',
-    year: '2023',
-    status: 'certified',
-    topics: ['OCI', 'Resource Management', 'Virtualization'],
-    accent: 'accent',
   },
 ];
