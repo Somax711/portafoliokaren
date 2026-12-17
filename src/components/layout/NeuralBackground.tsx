@@ -3,12 +3,6 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
-/**
- * Fondo global: red de nodos conectados, muy sutil, fija detrás de todo el sitio.
- * - DPR-aware para nitidez en pantallas retina.
- * - Se pausa cuando la pestaña no está visible.
- * - Respeta prefers-reduced-motion.
- */
 export function NeuralBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const prefersReduced = usePrefersReducedMotion();

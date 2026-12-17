@@ -122,16 +122,17 @@ export const projects: Project[] = [
     badge: 'E-commerce Chile',
     accent: 'accent',
   },
+
   {
     id: 'maestros-de-chile',
     number: '06',
     title: 'Maestros de Chile',
     category: 'Plataforma Web · Cloud',
-    year: '2026', 
+    year: '2026',
     shortDescription:
-      'Plataforma web con geolocalización y flujo de inscripción de usuarios desplegada en Firebase y Vercel.',
+      'Plataforma web con geolocalización y flujo de inscripción de usuarios, integrada con Firebase y desplegada en Vercel.',
     problem:
-      'TODO: resume en una línea el problema que resolvía Maestros de Chile.',
+      'Se necesitaba una plataforma web accesible que centralizara la inscripción de usuarios e integrara funciones de geolocalización.',
     solution:
       'Desarrollo de interfaces responsivas, funcionalidades de geolocalización e inscripción de usuarios integradas con Firebase y despliegue en Vercel.',
     role: 'Desarrollo Frontend · Integración Cloud',
@@ -147,7 +148,7 @@ export const projects: Project[] = [
     category: 'Web Institucional',
     year: '2025',
     shortDescription:
-      'Sitio web responsivo para barbería con presentación de servicios y gestión de contenido.', // TODO: personaliza según lo que realmente hace webbarberia.vercel.app
+      'Sitio web responsivo para barbería con presentación de servicios y gestión de contenido.', 
     problem:
       'TODO: describe el problema específico de este cliente (estaba duplicado el texto de Nuevo Amanecer).',
     solution:

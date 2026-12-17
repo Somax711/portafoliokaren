@@ -26,27 +26,27 @@ export const certifications: Certification[] = [
       'LangChain',
       'Model Deployment on OCI',
     ],
-    // credentialUrl: 'https://...', // TODO: pega tu URL de verificación Oracle
+    // credentialUrl: 'https://...',  
     accent: 'primary',
   },
   {
     id: 'oci-architect-associate',
     title: 'OCI Architect Associate',
     issuer: 'Oracle MyLearn',
-    year: '2025', // TODO: confirma el año exacto de emisión
+    year: '2025',   
     status: 'certified',
     topics: ['OCI', 'Cloud Architecture', 'Networking', 'Compute & Storage'],
-    // credentialUrl: 'https://...', // TODO: pega tu URL de verificación
+    // credentialUrl: 'https://...',  
     accent: 'accent',
   },
   {
     id: 'azure-ai-essentials',
     title: 'Microsoft Azure AI Essentials Professional Certificate',
     issuer: 'Microsoft / LinkedIn Learning',
-    year: '2025', // TODO: confirma el año exacto de emisión
+    year: '2025',   
     status: 'certified',
     topics: ['Azure AI', 'Generative AI', 'LLMs', 'AI Workloads'],
-    // credentialUrl: 'https://...', // TODO: pega tu URL de verificación
+    // credentialUrl: 'https://...',  
     accent: 'primary',
   },
   {
