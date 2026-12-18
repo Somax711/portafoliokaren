@@ -123,22 +123,36 @@ export const projects: Project[] = [
     accent: 'accent',
   },
 
+
   {
     id: 'maestros-de-chile',
     number: '06',
-    title: 'Maestros de Chile',
-    category: 'Plataforma Web · Cloud',
+    title: 'Maestro de Chile', // Cambia a "Maestros de Chile" si ese es el nombre oficial
+    category: 'PWA · Marketplace de Servicios',
     year: '2026',
+    badge: 'MVP · Arquitectura',
     shortDescription:
-      'Plataforma web con geolocalización y flujo de inscripción de usuarios, integrada con Firebase y desplegada en Vercel.',
+      'Plataforma web progresiva (PWA) para solicitar y gestionar servicios exprés en Puerto Montt y Los Lagos, con perfiles diferenciados, validación documental, geolocalización y flujo transaccional.',
     problem:
-      'Se necesitaba una plataforma web accesible que centralizara la inscripción de usuarios e integrara funciones de geolocalización.',
+      'Se necesitaba una plataforma digital centralizada para conectar a clientes con maestros de servicios exprés en Puerto Montt y la Región de Los Lagos, resolviendo validación de antecedentes, búsqueda por zona, seguimiento de solicitudes y pagos en un solo flujo.',
     solution:
-      'Desarrollo de interfaces responsivas, funcionalidades de geolocalización e inscripción de usuarios integradas con Firebase y despliegue en Vercel.',
-    role: 'Desarrollo Frontend · Integración Cloud',
-    tech: ['JavaScript', 'HTML5', 'CSS3', 'Firebase', 'Vercel'],
+      'Arquitectura y desarrollo inicial de un MVP transaccional en formato PWA (sin requerir apps nativas inicialmente): registro con perfiles diferenciados para clientes y maestros, carga controlada de antecedentes, catálogo de servicios, geolocalización con ordenamiento por distancia, seguimiento por estados, integración de pagos con validación backend y panel administrativo para operaciones y reclamos.',
+    role: 'Diseño de Arquitectura MVP · Desarrollo Full Stack',
+    tech: [
+      'PWA',
+      'Next.js',
+      'Tailwind CSS',
+      'Firebase Auth',
+      'Firestore',
+      'Cloud Storage',
+      'Cloud Functions',
+      'Google Maps',
+      'Flow / Webpay Plus',
+      'Vercel',
+    ],
     result:
-      'Plataforma web accesible en la nube con registro de usuarios y búsqueda geolocalizada.',
+      'Plan técnico modular y base de desarrollo orientada a validar el modelo en Los Lagos antes de escalar a nuevas regiones, con hoja de ruta de Fase 2 (analítica, reportes y automatización por WhatsApp).',
+    demo: 'https://maestros-de-chile-v3o3-one.vercel.app/',
     accent: 'primary',
   },
   {

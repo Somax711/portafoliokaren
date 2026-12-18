@@ -39,7 +39,7 @@ Puedo contarte sobre sus proyectos reales, su experiencia en sistemas e IA gener
 📚 **Editorial Punto y Coma (2026)** — Plataforma editorial con panel de gestión (Laravel, MySQL, Tailwind).
 🌿 **Prana Para Vos (2026)** — Plataforma autogestionable optimizada para velocidad y SEO.
 🛒 **Nativo y Magia** — Tienda WooCommerce integrada con Webpay Plus (Transbank).
-📍 **Maestros de Chile** — Plataforma web con geolocalización en Firebase y Vercel.
+📍 📍 **Maestro de Chile** — Arquitectura y MVP PWA de servicios exprés para Puerto Montt y Los Lagos (perfiles, validación documental, geolocalización, pagos y panel admin).
 
 Además cuenta con sitios como **UV Asesorías Inmobiliarias**, **Nuevo Amanecer** y **Barber Shop**.
 
